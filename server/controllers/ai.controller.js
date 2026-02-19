@@ -1,5 +1,5 @@
 const { GoogleGenerativeAI } = require('@google/generative-ai');
-
+require('dotenv').config();
 const generateBlogContent = async (req, res) => {
     try {
         const { topic, category, tone = 'professional' } = req.body;
@@ -8,7 +8,7 @@ const generateBlogContent = async (req, res) => {
             return res.status(400).json({ message: "Topic and category are required" });
         }
 
-        const apiKey = 'AIzaSyCI3DoSGmsxf_sKGtl9gvrZGHIW0NK7XxQ';
+         const apiKey = process.env.GEMINI_API_KEY;
 
         const prompt = `Write a high-quality blog post on the topic "${topic}" under the "${category}" category, using a clear and engaging "${tone}" tone.
 
